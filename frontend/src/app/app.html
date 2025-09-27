@@ -1,0 +1,27 @@
+
+<main class = "todoApp">
+  <h2>Todo List</h2>
+
+  <div class = "addTask">
+    <textarea [(ngModel)] = "newTask" placeholder="Create Task"></textarea>
+    <button (click) = "addTask()">Add</button>
+    
+    
+  </div>
+  
+  <div id = "task" popover>
+    <textarea [(ngModel)] = "editText" id = "editTaskInput"></textarea>
+    <button (click) = "saveEdit()" popovertarget="task">Save</button>
+  </div>
+
+  <div class="taskList">
+    <ul>
+      <li *ngFor = "let todoItem of todoList">
+        <span>{{todoItem.task}}</span>
+        <button popovertarget="task" (click) = "editTask(todoItem.id, todoItem.task)">Edit</button>
+        <button (click) = "deleteTask(todoItem.id)">Delete</button>
+      </li>
+    </ul>
+  </div>
+   
+</main>
